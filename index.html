@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💕</title>
+
+<style>
+body {
+    
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    max-width: 500px;
+    padding: 30px;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+h1 {
+    color: #ff4d88;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #444;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: #ff4d88;
+    color: white;
+}
+
+button:hover {
+    background: #e6005c;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    color: #ff4d88;
+}
+
+@keyframes float {
+    0% {transform: translateY(0) scale(1);}
+    100% {transform: translateY(-100vh) scale(1.5); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="applauseSound">
+    <source src="applause.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="container" id="main">
+    <h1>Hi, NICOLE 💕</h1>
+    <p>I made something small… just for you.</p>
+    <button onclick="next()">Click me</button>
+</div>
+
+<div class="container hidden" id="message">
+    <p>
+    I really enjoy talking to you.<br>
+    You make my days lighter.
+    </p>
+
+    <h1>Will you go on a date with me this Valentine's Day? 💌</h1>
+
+    <button onclick="yes()">YES 💖</button>
+<button id="noBtn">No 😢</button>
+
+</div>
+
+<script>
+function next() {
+    document.getElementById("main").classList.add("hidden");
+    document.getElementById("message").classList.remove("hidden");
+    document.getElementById("bgMusic").play();
+}
+
+// YES function
+function yes() {
+    // Play applause sound
+    const applause = document.getElementById("applauseSound");
+    applause.currentTime = 0;
+    applause.play();
+
+    // Update message
+    document.getElementById("message").innerHTML =
+        "<h1>Yay! 💕</h1><p>I can't wait to spend Valentine's Day with you 😊</p>";
+
+    // Confetti 🎊
+    confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+    });
+
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 }
+        });
+        confetti({
+            particleCount: 100,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 }
+        });
+    }, 300);
+
+    // Floating hearts 💖
+    for (let i = 0; i < 40; i++) {
+        createHeart();
+    }
+}
+
+
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+// Make NO button move
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", function() {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+
+    // Pick a random position inside the visible viewport
+    const x = Math.random() * (window.innerWidth - btnWidth - 20); // 20px padding
+    const y = Math.random() * (window.innerHeight - btnHeight - 20);
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+</script>
+
+
+</body>
+</html>
